@@ -1,4 +1,3 @@
 - Promise Omisakin
 - Email: omifisayopromise5@gmail.com
-- LinkedIn: https://www.linkedin.com/in/promise-omisakin-07579a2b8/
-- Portfolio: https://portfolio-promiseo.vercel.app/
+- LinkedIn: https://www.linkedin.com/in/promiseomisakin/

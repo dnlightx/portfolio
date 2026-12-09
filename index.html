@@ -1,21 +1,29 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <link rel="icon" type="image/ico" href="/src/assets/favicon.ico" />
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap"
-    rel="stylesheet">
-  <title>Promise Omisakin</title>
+  <meta name="color-scheme" content="dark light" />
+  <meta name="description" content="Promise Omisakin is a software engineer" />
+  <link rel="icon" type="image/x-icon" href="/src/assets/favicon.ico" />
+  <title>Promise Omisakin | Software Engineer</title>
+  <script>
+    try {
+      if (localStorage.getItem('theme') === 'light') {
+        document.documentElement.dataset.theme = 'light';
+      }
+    } catch {}
+  </script>
 </head>
-
 <body>
   <div id="root"></div>
+  <noscript>
+    <main class="container page">
+      <h1>Promise Omisakin</h1>
+      <p>Software engineer and mathematics senior.</p>
+      <p><a class="text-link" href="mailto:omifisayopromise5@gmail.com">Get in touch</a></p>
+    </main>
+  </noscript>
   <script type="module" src="/src/main.jsx"></script>
 </body>
-
 </html>

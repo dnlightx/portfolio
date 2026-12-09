@@ -1,40 +1,69 @@
-import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';
-import { AnimatePresence } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { BrowserRouter, Link, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
-import About from './components/About';
-import Projects from './components/Projects';
 import Socials from './components/Socials';
 
-const AnimatedRoutes = () => {
-  const location = useLocation();
+function Pages() {
+  const { pathname, hash, key } = useLocation();
+  const main = useRef(null);
+  const previousLocation = useRef();
+
+  useEffect(() => {
+    const path = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    const mainTitle = 'Promise Omisakin | Software Engineer';
+    const pageTitle = path === '/contact' ? 'Contact' : 'Page not found';
+    document.title = path === '/' ? mainTitle : `${pageTitle} | Promise Omisakin`;
+
+    const previous = previousLocation.current;
+    if (previous === key) return;
+
+    previousLocation.current = key;
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) {
+      target.focus({ preventScroll: true });
+      target.scrollIntoView({ behavior: previous ? 'auto' : 'instant' });
+    } else if (previous !== undefined) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      main.current.focus({ preventScroll: true });
+    }
+  }, [pathname, hash, key]);
 
   return (
-    <AnimatePresence mode="wait">
-      <Routes location={location} key={location.pathname}>
-        <Route path="/" element={<Home />} />
-        <Route path="/about" element={<About />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/socials" element={<Socials />} />
-      </Routes>
-    </AnimatePresence>
-  );
-};
+    <>
+      <a href="#main" className="skip-link">Skip to content</a>
+      <Navbar />
 
-function App() {
-  return (
-    <Router>
-      <div className="min-h-screen w-full bg-light-background dark:bg-[#050505] text-light-text dark:text-dark-text transition-colors duration-300 relative overflow-hidden">
-        <div className="fixed top-[-10%] left-[-10%] w-64 h-64 md:w-96 md:h-96 bg-[#0265d8]/20 rounded-full blur-3xl pointer-events-none z-0" />
-        <div className="fixed bottom-[-10%] right-[-10%] w-64 h-64 md:w-96 md:h-96 bg-blue-500/20 rounded-full blur-3xl pointer-events-none z-0" />
-
-        <Navbar />
-        <main className="relative">
-          <AnimatedRoutes />
-        </main>
-      </div>
-    </Router>
+      <main id="main" className="container" ref={main} tabIndex={-1}>
+        <Routes>
+          <Route path="/" element={hash === '#about' ? <Navigate to="/#skills" replace /> : <Home />} />
+          <Route path="/about" element={<Navigate to="/#skills" replace />} />
+          <Route path="/projects" element={<Navigate to={`/${hash || '#projects'}`} replace />} />
+          <Route path="/socials" element={<Navigate to="/contact" replace />} />
+          <Route path="/contact" element={<Socials />} />
+          <Route path="*" element={
+            <section className="page">
+              <meta name="robots" content="noindex" />
+              <h1>Page not found</h1>
+              <Link to="/" className="button button-secondary">Back to home</Link>
+            </section>
+          } />
+        </Routes>
+      </main>
+      <footer className="site-footer">
+        <div className="footer-inner container">
+          <span>Promise Omisakin</span>
+          {pathname === '/' && <Link to="/">Back to top <span aria-hidden="true">↑</span></Link>}
+        </div>
+      </footer>
+    </>
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
+      <Pages />
+    </BrowserRouter>
+  );
+}

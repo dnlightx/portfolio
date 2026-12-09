@@ -1,91 +1,76 @@
-import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
+import workshopPreview from '../assets/workshop-landing.webp';
+import workshopPreviewSmall from '../assets/workshop-landing-small.webp';
 
-const ProjectCard = ({ title, description, tags, link, github, color }) => (
-  <motion.div
-    className="group relative rounded-2xl overflow-hidden bg-light-secondary dark:bg-dark-secondary shadow-lg hover:shadow-2xl transition-all duration-500 max-w-2xl mx-auto"
-    initial={{ opacity: 0, y: 50 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true }}
-    whileHover={{ y: -10 }}
-  >
-    <div className={`h-56 w-full ${color} flex items-center justify-center p-6`}>
-      <h3 className="text-3xl md:text-4xl font-bold text-white opacity-80 mix-blend-overlay text-center">{title}</h3>
-    </div>
+const projects = [
+  {
+    id: 'store-api',
+    name: 'Store API',
+    description: 'An e-commerce API with 15+ endpoints for accounts, products, inventory, orders, and payments. It uses PostgreSQL row locks to prevent overselling and verifies Paystack payments before marking orders as paid.',
+    stack: 'FastAPI · PostgreSQL · Redis · Paystack · Docker',
+    href: 'https://github.com/dnlightx/store-api',
+  },
+  {
+    id: 'wallet-ledger',
+    name: 'Wallet & Payment Ledger',
+    description: 'An NGN wallet sandbox with a double-entry ledger for deposits, transfers, and transaction history. Idempotency keys keep retried requests from posting the same transfer twice.',
+    stack: 'Python · FastAPI · PostgreSQL · Redis',
+  },
+];
 
-    <div className="p-8">
-      <h3 className="text-2xl font-bold mb-3 text-light-text dark:text-dark-text group-hover:text-[#0265d8] transition-colors">
-        {title}
-      </h3>
-      <p className="mb-6 text-gray-600 dark:text-gray-300 line-clamp-3 text-lg">
-        {description}
-      </p>
+const workshopUrl = 'https://workshop.com.ng/';
 
-      <div className="flex flex-wrap gap-2 mb-8">
-        {tags.map(tag => (
-          <span key={tag} className="px-3 py-1 text-sm font-semibold rounded-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300">
-            {tag}
-          </span>
-        ))}
-      </div>
-
-      <div className="flex items-center gap-4 mt-auto">
-        <a
-          href={link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex-1 flex items-center justify-center gap-2 px-6 py-3 bg-[#0265d8] text-white rounded-lg font-bold hover:bg-blue-600 transition-colors"
-        >
-          <FaExternalLinkAlt /> Live Demo
-        </a>
-        <a
-          href={github}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-center p-4 border border-gray-300 dark:border-gray-600 rounded-lg hover:border-[#0265d8] dark:hover:border-[#0265d8] hover:text-[#0265d8] transition-colors"
-        >
-          <FaGithub className="text-xl" />
-        </a>
-      </div>
-    </div>
-  </motion.div>
-);
-
-const Projects = () => {
-  const projects = [
-    {
-      title: "WorkShop",
-      description: "Full-stack application for managing tasks and workflows.",
-      tags: ["React", "Flask", "PostgreSQL"],
-      link: "#",
-      github: "https://github.com/dnlight",
-      color: "bg-gradient-to-br from-[#0265d8] to-blue-400"
-    },
-  ];
-
+export default function Projects() {
   return (
-    <div className="min-h-screen pt-32 pb-12 px-4 sm:px-6 md:px-12 bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text">
-      <div className="container mx-auto">
-
-        <div className="text-center mb-12 md:mb-16">
-          <motion.h1
-            className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight"
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-          >
-            Projects
-          </motion.h1>
-        </div>
-
-        <div className="w-full">
-          {projects.map((project, index) => (
-            <ProjectCard key={index} {...project} />
-          ))}
-        </div>
+    <section id="projects" className="home-section projects" tabIndex={-1} aria-labelledby="projects-title">
+      <div className="section-heading">
+        <h2 id="projects-title">Projects</h2>
+        <a className="action-link" href="https://github.com/dnlightx">
+          View on GitHub <span aria-hidden="true">↗</span>
+        </a>
       </div>
-    </div>
-  );
-};
 
-export default Projects;
+      <article className="featured-project" aria-labelledby="workshop-title">
+        <div className="featured-copy">
+          <div>
+            <h3 id="workshop-title">WorkShop</h3>
+            <p>
+              A study platform for WAEC, NECO, and JAMB exam prep. I built backend APIs,
+              authentication, database models, and real-time messaging.
+            </p>
+          </div>
+          <a href={workshopUrl} className="button button-live" aria-label="Visit WorkShop at workshop.com.ng">
+            <span className="live-dot" aria-hidden="true" />
+            workshop.com.ng <span className="button-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <a href={workshopUrl} className="workshop-preview" aria-label="Open the WorkShop website">
+          <img
+            src={workshopPreview}
+            srcSet={`${workshopPreviewSmall} 800w, ${workshopPreview} 1814w`}
+            sizes="(max-width: 34rem) calc(100vw - 4rem), 26rem"
+            width="1814"
+            height="989"
+            loading="lazy"
+            decoding="async"
+            alt="WorkShop landing page with WAEC, NECO, and JAMB exam prep and a list of recent past papers."
+          />
+        </a>
+      </article>
+
+      <div className="project-grid">
+        {projects.map(({ id, name, description, stack, href }) => {
+          const Card = href ? 'a' : 'article';
+
+          return (
+            <Card key={id} id={id} className="project-card" href={href} tabIndex={href ? undefined : -1} aria-labelledby={`${id}-title`}>
+              <h3 id={`${id}-title`}>{name}</h3>
+              {href && <span className="project-arrow" aria-hidden="true">↗</span>}
+              <p>{description}</p>
+              <p className="project-stack">{stack}</p>
+            </Card>
+          );
+        })}
+      </div>
+    </section>
+  );
+}

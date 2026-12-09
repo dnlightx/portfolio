@@ -1,86 +1,38 @@
-import { motion } from 'framer-motion';
-import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
-import { FaXTwitter } from 'react-icons/fa6';
-import { SiLeetcode } from 'react-icons/si';
+const socials = [
+  ['Email', 'omifisayopromise5@gmail.com', 'mailto:omifisayopromise5@gmail.com'],
+  ['GitHub', '@dnlightx', 'https://github.com/dnlightx'],
+  ['LinkedIn', 'Promise Omisakin', 'https://www.linkedin.com/in/promiseomisakin/'],
+  ['X (Twitter)', '@dnlightx', 'https://x.com/dnlightx'],
+  ['LeetCode', 'dnlight', 'https://leetcode.com/u/dnlight/'],
+  ['Codeforces', 'dnlight.', 'https://codeforces.com/profile/dnlight.'],
+];
 
-const SocialLink = ({ href, icon: Icon, label, colorClass }) => (
-    <motion.a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={`flex items-center p-6 bg-light-secondary dark:bg-dark-secondary rounded-xl shadow-lg hover:shadow-xl transition-shadow group ${colorClass}`}
-        whileHover={{ scale: 1.02, y: -5 }}
-        whileTap={{ scale: 0.98 }}
-    >
-        <Icon className="text-4xl mr-6 group-hover:scale-110 transition-transform duration-300" />
-        <div>
-            <h3 className="text-xl md:text-2xl font-bold">{label}</h3>
-            <p className="text-sm opacity-70 mt-1">Connect with me</p>
+export default function Socials() {
+  return (
+    <section className="page contact" aria-labelledby="contact-title">
+      <h1 id="contact-title">Contact</h1>
+      <div className="contact-layout">
+        <address>
+          <ul className="contact-list" role="list">
+            {socials.map(([label, handle, href]) => (
+              <li key={label}>
+                <a href={href}>
+                  <strong>{label}</strong>
+                  <span className="contact-handle">{handle}</span>
+                  <span className="contact-arrow" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </address>
+
+        <div className="resume">
+          <h2>Resume</h2>
+          <a className="button" href="/Promise_Omisakin_CV.pdf" target="_blank" rel="noopener" aria-label="Open resume (opens in a new tab)">
+            Open resume <span aria-hidden="true">↗</span>
+          </a>
         </div>
-    </motion.a>
-);
-
-const Socials = () => {
-    const socials = [
-        {
-            href: "https://github.com/dnlightx",
-            icon: FaGithub,
-            label: "GitHub",
-            colorClass: "hover:text-gray-900 dark:hover:text-white"
-        },
-        {
-            href: "https://www.linkedin.com/in/promiseomisakin/",
-            icon: FaLinkedin,
-            label: "LinkedIn",
-            colorClass: "hover:text-[#0077b5]"
-        },
-        {
-            href: "https://x.com/dnlightx",
-            icon: FaXTwitter,
-            label: "X (Twitter)",
-            colorClass: "hover:text-black dark:hover:text-white"
-        },
-        {
-            href: "mailto:omifisayopromise5@gmail.com",
-            icon: FaEnvelope,
-            label: "Email",
-            colorClass: "hover:text-red-500"
-        },
-        {
-            href: "https://leetcode.com/u/algolight/",
-            icon: SiLeetcode,
-            label: "LeetCode",
-            colorClass: "hover:text-[#ffa116]"
-        }
-    ];
-
-    return (
-        <div className="min-h-screen pt-32 pb-20 px-4 sm:px-6 md:px-12 bg-light-background dark:bg-dark-background text-light-text dark:text-dark-text">
-            <div className="container mx-auto max-w-4xl">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.5 }}
-                    className="text-center mb-12 md:mb-16"
-                >
-                    <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight">Connect With Me</h1>
-                </motion.div>
-
-                <div className="grid md:grid-cols-2 gap-6 md:gap-8">
-                    {socials.map((social, index) => (
-                        <motion.div
-                            key={social.label}
-                            initial={{ opacity: 0, x: -20 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: index * 0.1 }}
-                        >
-                            <SocialLink {...social} />
-                        </motion.div>
-                    ))}
-                </div>
-            </div>
-        </div>
-    );
-};
-
-export default Socials;
+      </div>
+    </section>
+  );
+}
